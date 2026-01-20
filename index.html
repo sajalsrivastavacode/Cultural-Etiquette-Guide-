@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A detailed student project on Cultural Etiquette of the World, covering global perspectives, traditions, and travel manners.">
+    <title>Cultural Etiquette: A Global Perspective</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in-up">Cultural Etiquette of the World</h1>
+            <p class="subtitle fade-in-up delay-1">A Global Perspective for the Modern Citizen</p>
+            <a href="#introduction" class="btn fade-in-up delay-2">Explore the World</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <nav class="sticky-nav">
+        <ul>
+            <li><a href="#introduction">Intro</a></li>
+            <li><a href="#geography">Geography</a></li>
+            <li><a href="#language">Language</a></li>
+            <li><a href="#culture">Culture</a></li>
+            <li><a href="#manners">Manners</a></li>
+            <li><a href="#comparison">Comparison</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <!-- NEW: Search Section -->
+        <section id="search-section" class="card highlight-section reveal visible">
+            <h2 style="text-align: center;">🌍 Explore a Country</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Enter a country name (e.g., "China", "France",
+                "Japan") to see its etiquette and live weather.</p>
+
+            <div class="search-container">
+                <input type="text" id="country-search" placeholder="Type a country name..." autocomplete="off">
+                <button id="search-btn" class="btn">Search</button>
+            </div>
+
+            <div id="search-results" class="results-container" style="display: none;">
+                <!-- New Map Container -->
+                <div class="info-box map-card" style="margin-bottom: 2rem; border-left-color: #3498db;">
+                    <h3>📍 Location & Regional Map</h3>
+                    <div id="location-description" style="margin-bottom: 1rem; font-style: italic; color: #555;"></div>
+                    <div id="map" style="height: 300px; width: 100%; border-radius: 10px; z-index: 1;"></div>
+                </div>
+
+                <!-- Dynamic Content Will Appear Here -->
+                <div class="grid-2">
+                    <div class="info-box weather-box">
+                        <h3>🌤️ Live Weather</h3>
+                        <div id="weather-display">Loading...</div>
+                    </div>
+                    <div class="info-box culture-box">
+                        <h3>🎎 Cultural Fast Facts</h3>
+                        <div id="culture-display"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="error-message" style="color: red; text-align: center; margin-top: 1rem; display: none;"></div>
+        </section>
+
+        <section id="introduction" class="card reveal">
+            <h2>1. Introduction</h2>
+            <p>The world is a vast and diverse tapestry of nations. "Cultural Etiquette" is the code of behavior that
+                guides social interactions. Understanding it is about showing respect and building bridges. As travel
+                connects us, becoming a "Global Citizen" requires an open mind and adaptability.</p>
+        </section>
+
+        <section id="geography" class="card reveal">
+            <h2>2. Geographical Context</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Physical Location</h3>
+                    <p>Seven continents, over 190 countries. From the Silk Roads to Western industrial hubs, geography
+                        shapes culture.</p>
+                </div>
+                <div>
+                    <h3>Significance</h3>
+                    <p>Island nations often have different bonds than landlocked ones. Every region contributes unique
+                        elements to human civilization.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="language" class="card reveal">
+            <h2>4. Language & Communication</h2>
+            <p>With over 7,000 languages, communication is key.</p>
+            <ul class="feature-list">
+                <li><strong>Polite Phrases:</strong> Always learn "Hello," "Thank you," and "Sorry".</li>
+                <li><strong>Body Language:</strong> A "thumbs up" can be offensive in the Middle East. A smile is
+                    universal.</li>
+            </ul>
+        </section>
+
+        <section id="culture" class="card reveal">
+            <h2>5. Culture & Traditions</h2>
+            <div class="cards-grid">
+                <div class="info-box">
+                    <h3>Collectivism</h3>
+                    <p>Asia, Africa, Latin America: Community comes first.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Individualism</h3>
+                    <p>USA, Europe: Independence is prioritized.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Hospitality</h3>
+                    <p>Middle East: "Guest is God". Refusing is rude.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="manners" class="card reveal">
+            <h2>6. Etiquette Essentials</h2>
+            <div class="manners-grid">
+                <div class="manner-item">
+                    <span class="icon">🤝</span>
+                    <h4>Greetings</h4>
+                    <p>Handshakes (West), Bowing (Japan), Namaste (India).</p>
+                </div>
+                <div class="manner-item">
+                    <span class="icon">📏</span>
+                    <h4>Personal Space</h4>
+                    <p>Arm's length in North Europe; closer in South America.</p>
+                </div>
+                <div class="manner-item">
+                    <span class="icon">⌚</span>
+                    <h4>Punctuality</h4>
+                    <p>Strict in Germany/Japan; flexible in Latin America.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="food" class="card reveal">
+            <h2>8. Food & Dining</h2>
+            <p><strong>Rule of Thumb:</strong> "When in Rome, do as the Romans do."</p>
+            <div class="grid-3">
+                <div class="food-card">
+                    <h3>Cutlery</h3>
+                    <p>Knife & Fork (West)</p>
+                </div>
+                <div class="food-card">
+                    <h3>Chopsticks</h3>
+                    <p>East Asia</p>
+                </div>
+                <div class="food-card">
+                    <h3>Hands</h3>
+                    <p>India/Middle East (Right hand only!)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="card reveal">
+            <h2>14. Global Comparison: A Quick View</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Asia</th>
+                            <th>Europe</th>
+                            <th>Middle East</th>
+                            <th>Americas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Greeting</strong></td>
+                            <td>Bow / Namaste</td>
+                            <td>Handshake / Kiss</td>
+                            <td>Handshake (Right)</td>
+                            <td>Handshake / Hug</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time</strong></td>
+                            <td>Varies</td>
+                            <td>Punctual</td>
+                            <td>Flexible</td>
+                            <td>Mixed</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dress</strong></td>
+                            <td>Modest</td>
+                            <td>Smart Casual</td>
+                            <td>Conservative</td>
+                            <td>Casual</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- NEW: Visual Insights Section -->
+        <section id="visual-guides" class="card reveal highlight-section">
+            <h2 style="text-align: center; margin-bottom: 2rem;">🎨 Visual Cultural Guide</h2>
+
+            <!-- 1. World Map Zone -->
+            <div class="visual-block">
+                <h3>🗺️ Cultural Zones Map</h3>
+                <div class="map-container">
+                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                        alt="World Map" class="world-map-img">
+                    <div class="map-caption">Identifying major cultural regions helps in understanding etiquette
+                        diversity.</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- 2. Greeting Icons -->
+                <div class="visual-block">
+                    <h3>🤝 Greeting Styles</h3>
+                    <div class="icon-grid">
+                        <div class="icon-card">
+                            <span class="big-emoji">🙇</span>
+                            <span>Bowing</span>
+                            <small>(Japan/Korea)</small>
+                        </div>
+                        <div class="icon-card">
+                            <span class="big-emoji">🤝</span>
+                            <span>Handshake</span>
+                            <small>(West/Global)</small>
+                        </div>
+                        <div class="icon-card">
+                            <span class="big-emoji">🛐</span>
+                            <span>Namaste</span>
+                            <small>(India/Nepal)</small>
+                        </div>
+                        <div class="icon-card">
+                            <span class="big-emoji">💋</span>
+                            <span>Cheek Kiss</span>
+                            <small>(France/LatAm)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Food Symbols -->
+                <div class="visual-block">
+                    <h3>🍴 Dining Habits</h3>
+                    <div class="icon-grid">
+                        <div class="icon-card">
+                            <span class="big-emoji">🥢</span>
+                            <span>Chopsticks</span>
+                            <small>(East Asia)</small>
+                        </div>
+                        <div class="icon-card">
+                            <span class="big-emoji">🍽️</span>
+                            <span>Cutlery</span>
+                            <small>(Europe/USA)</small>
+                        </div>
+                        <div class="icon-card">
+                            <span class="big-emoji">🖐️</span>
+                            <span>Hands</span>
+                            <small>(India/MidEast)</small>
+                        </div>
+                        <div class="icon-card">
+                            <span class="big-emoji">🥘</span>
+                            <span>Sharing</span>
+                            <small>(Asia/MidEast)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Climate vs Lifestyle Chart -->
+            <div class="visual-block" style="margin-top: 2rem;">
+                <h3>☀️ Climate vs. Lifestyle</h3>
+                <p style="text-align: center; margin-bottom: 1rem;">How weather shapes daily habits</p>
+                <div class="chart-container">
+                    <div class="chart-row">
+                        <div class="chart-label">Hot Climate (e.g., Spain, Dubai)</div>
+                        <div class="chart-bar hot-bar" style="width: 85%;">Relaxed Pace / Siesta / Late Dinner</div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Cold Climate (e.g., Germany, Canada)</div>
+                        <div class="chart-bar cold-bar" style="width: 90%;">Fast Pace / Punctual / Early Dinner</div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">Moderate (e.g., USA, UK)</div>
+                        <div class="chart-bar moderate-bar" style="width: 70%;">Mixed / Season-Dependent</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="digital" class="card reveal highlight-section">
+            <h2>16. Digital Etiquette (New!)</h2>
+            <p>Cultural manners now apply online.</p>
+            <ul>
+                <li><strong>Video Calls:</strong> Camera ON is respectful in many cultures.</li>
+                <li><strong>Emails:</strong> Formality varies. "Dear Mr." vs "Hi".</li>
+                <li><strong>Emojis:</strong> Avoid in formal Asian/European business.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Global Citizen Project. References: UNESCO, National Geographic.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
